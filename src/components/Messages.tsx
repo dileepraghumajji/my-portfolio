@@ -52,7 +52,8 @@ export const Messages = () => {
 
   const handleSignIn = async () => {
     // Use environment variable for explicit control, fallback to window.location.origin for dev
-    const redirectTo = process.env.NEXT_PUBLIC_APP_URL || (typeof window !== 'undefined' ? window.location.origin : undefined);
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || (typeof window !== 'undefined' ? window.location.origin : undefined);
+    const redirectTo = baseUrl ? `${baseUrl}/#messages` : undefined;
     
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
@@ -102,7 +103,8 @@ export const Messages = () => {
       <h2 className="text-2xl font-bold mb-8 tracking-tight">Leave a Message</h2>
 
       {/* Message Form / Auth State */}
-      <div className="mb-10 p-6 bg-card rounded-xl border border-border">
+      <div className="mb-10 p-6 bg-card rounded-xl border-2 border-primary/10 shadow-xl relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-50" />
         {!user ? (
           <div className="flex flex-col items-center justify-center space-y-4">
             <p className="text-foreground font-medium">Sign in to leave a message for me.</p>

@@ -46,6 +46,15 @@ export const Navbar = () => {
           <Link href="#experience" className="text-muted-foreground hover:text-foreground transition-colors">Experience</Link>
           <Link href="#skills" className="text-muted-foreground hover:text-foreground transition-colors">Skills</Link>
           <Link href="#contact" className="text-muted-foreground hover:text-foreground transition-colors">Contact</Link>
+          <Link 
+            href="#messages" 
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/5 text-primary hover:bg-primary/10 transition-colors"
+          >
+            <span>Leave a message</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-red-500">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </Link>
           <div className="pl-2 border-l border-border flex items-center">
             <ThemeToggle />
           </div>
@@ -87,6 +96,16 @@ export const Navbar = () => {
               onClick={() => setIsOpen(false)}
             >
               Contact
+            </Link>
+            <Link 
+              href="#messages" 
+              className="flex items-center gap-2 text-primary font-semibold"
+              onClick={() => setIsOpen(false)}
+            >
+              <span>Leave a message</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-red-500">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
             </Link>
             <div className="pt-4 border-t border-border flex items-center gap-4">
               <span className="text-muted-foreground">Theme</span>
