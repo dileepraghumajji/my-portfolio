@@ -51,10 +51,13 @@ export const Messages = () => {
   };
 
   const handleSignIn = async () => {
+    // Use environment variable for explicit control, fallback to window.location.origin for dev
+    const redirectTo = process.env.NEXT_PUBLIC_APP_URL || (typeof window !== 'undefined' ? window.location.origin : undefined);
+    
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: typeof window !== 'undefined' ? `${window.location.origin}` : undefined,
+        redirectTo,
       }
     });
     if (error) console.error('Error signing in:', error);
