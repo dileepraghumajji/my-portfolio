@@ -14,7 +14,7 @@ export const Skills = () => {
               {items.map((skill, index) => (
                 <span
                   key={index}
-                  className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-sm rounded-md border border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-colors cursor-default"
+                  className="px-3 py-1 bg-secondary text-secondary-foreground text-sm rounded-md border border-border hover:border-input transition-colors cursor-default"
                 >
                   {skill}
                 </span>

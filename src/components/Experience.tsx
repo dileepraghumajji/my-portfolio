@@ -10,30 +10,30 @@ export const Experience = () => {
         {resumeData.experience.map((company, index) => (
           <div key={index} className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
-              <h3 className="text-xl font-semibold">{company.company}</h3>
-              <div className="text-gray-500 dark:text-gray-400 font-mono text-sm">{company.period}</div>
+              <h3 className="text-xl font-semibold text-foreground">{company.company}</h3>
+              <div className="text-muted-foreground font-mono text-sm">{company.period}</div>
             </div>
             
-            <div className="border-l border-gray-200 dark:border-gray-800 ml-1 pl-8 space-y-12">
+            <div className="border-l border-border ml-1 pl-8 space-y-12">
               {company.projects.map((project, pIndex) => (
                 <div key={pIndex} className="space-y-4">
                   <div>
                     <div className="flex flex-col md:flex-row md:items-baseline gap-2 justify-between">
-                      <h4 className="text-lg font-medium">{project.name}</h4>
-                      <span className="text-sm text-gray-500">{project.period}</span>
+                      <h4 className="text-lg font-medium text-foreground">{project.name}</h4>
+                      <span className="text-sm text-muted-foreground">{project.period}</span>
                     </div>
                     {project.client && (
-                      <div className="text-sm text-gray-500 mt-1">
+                      <div className="text-sm text-muted-foreground mt-1">
                         Client: {project.client} {project.domain && `| ${project.domain}`}
                       </div>
                     )}
                   </div>
                   
-                  <div className="text-sm font-mono text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-900/50 p-2 rounded w-fit">
+                  <div className="text-sm font-mono text-secondary-foreground bg-secondary p-2 rounded w-fit">
                     {project.techStack}
                   </div>
 
-                  <ul className="list-disc leading-relaxed text-gray-600 dark:text-gray-400 pl-4 space-y-2">
+                  <ul className="list-disc leading-relaxed text-muted-foreground pl-4 space-y-2">
                     {project.description.map((desc, dIndex) => (
                       <li key={dIndex}>{desc}</li>
                     ))}
