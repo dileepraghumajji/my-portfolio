@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../utils/supabase';
 import { Section } from './Section';
+import { ShimmerButton } from './ShimmerButton';
 import { User } from '@supabase/supabase-js';
 
 // Define the shape of a message
@@ -108,12 +109,12 @@ export const Messages = () => {
         {!user ? (
           <div className="flex flex-col items-center justify-center space-y-4">
             <p className="text-foreground font-medium">Sign in to leave a message for me.</p>
-            <button
+            <ShimmerButton
               onClick={handleSignIn}
-              className="px-6 py-2.5 bg-primary text-primary-foreground font-medium rounded-lg hover:opacity-90 transition-opacity flex items-center gap-2"
+              className="px-6 py-2.5 text-sm"
             >
               Sign in with Google
-            </button>
+            </ShimmerButton>
           </div>
         ) : (
           <form onSubmit={handleSendMessage} className="space-y-4">
@@ -146,13 +147,21 @@ export const Messages = () => {
               required
             />
             <div className="flex justify-end">
-              <button
+              <ShimmerButton
                 type="submit"
                 disabled={sending || !messageInput.trim()}
-                className="px-6 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity cursor-pointer"
+                className="px-8 py-3 bg-gradient-to-r from-primary to-violet-600 hover:from-primary/90 hover:to-violet-600/90 shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all duration-300 hover:scale-[1.02]"
               >
-                {sending ? 'Sending...' : 'Post Message'}
-              </button>
+                <div className="flex items-center gap-2">
+                  <span>{sending ? 'Sending...' : 'Post Message'}</span>
+                  {!sending && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  )}
+                </div>
+              </ShimmerButton>
             </div>
           </form>
         )}

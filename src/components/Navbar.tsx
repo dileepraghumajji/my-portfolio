@@ -3,13 +3,41 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ThemeToggle } from './ThemeToggle';
+import { ShimmerButton } from './ShimmerButton';
 import { resumeData } from '@/data/resume';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const { scrollY } = useScroll();
   
+  // Track active section for scroll spy
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ['experience', 'skills', 'contact'];
+      let current = '';
+
+      // Check if we're at the bottom of the page
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50) {
+        setActiveSection('contact');
+        return;
+      }
+      
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        // Trigger when the top of the section reaches the middle of the viewport
+        if (element && window.scrollY >= (element.offsetTop - window.innerHeight / 2)) {
+          current = section;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   // Text: Visible at top, fades out
   const textOpacity = useTransform(scrollY, [0, 200], [1, 0]);
   const textScale = useTransform(scrollY, [0, 200], [1, 0.8]);
@@ -42,20 +70,39 @@ export const Navbar = () => {
         </Link>
         
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-6 text-sm font-medium">
-          <Link href="#experience" className="text-muted-foreground hover:text-foreground transition-colors">Experience</Link>
-          <Link href="#skills" className="text-muted-foreground hover:text-foreground transition-colors">Skills</Link>
-          <Link href="#contact" className="text-muted-foreground hover:text-foreground transition-colors">Contact</Link>
-          <Link 
-            href="#messages" 
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/5 text-primary hover:bg-primary/10 transition-colors"
-          >
-            <span>Leave a message</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-red-500">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-          </Link>
-          <div className="pl-2 border-l border-border flex items-center">
+        <div className="hidden md:flex items-center gap-1">
+          {['Experience', 'Skills', 'Contact'].map((item) => {
+            const href = `#${item.toLowerCase()}`;
+            const isActive = activeSection === item.toLowerCase();
+            return (
+              <Link 
+                key={item}
+                href={href} 
+                className={`relative px-4 py-2 text-sm font-medium transition-colors ${isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="active-pill"
+                    className="absolute inset-0 bg-secondary rounded-full -z-10"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  />
+                )}
+                {item}
+              </Link>
+            );
+          })}
+          
+          <div className="pl-4 ml-2 border-l border-border flex items-center gap-4">
+            <ShimmerButton 
+              href="#messages"
+              variant="secondary"
+              className="px-3 py-1.5 text-xs rounded-full border-primary/20 bg-primary/5 text-primary hover:bg-primary/10"
+            >
+              <span>Leave a message</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-red-500">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </ShimmerButton>
             <ThemeToggle />
           </div>
         </div>
@@ -97,16 +144,16 @@ export const Navbar = () => {
             >
               Contact
             </Link>
-            <Link 
-              href="#messages" 
-              className="flex items-center gap-2 text-primary font-semibold"
-              onClick={() => setIsOpen(false)}
+            <ShimmerButton 
+              href="#messages"
+              variant="secondary"
+              className="px-3 py-1.5 text-xs rounded-full border-primary/20 bg-primary/5 text-primary hover:bg-primary/10"
             >
               <span>Leave a message</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-red-500">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
               </svg>
-            </Link>
+            </ShimmerButton>
             <div className="pt-4 border-t border-border flex items-center gap-4">
               <span className="text-muted-foreground">Theme</span>
               <ThemeToggle />

@@ -37,6 +37,11 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          {/* Global Background Pattern */}
+          <div className="fixed inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,color-mix(in_srgb,var(--foreground),transparent_95%)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--foreground),transparent_95%)_1px,transparent_1px)] bg-[size:14px_24px]">
+            <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-primary/20 opacity-20 blur-[100px]" />
+          </div>
+
           <Navbar />
           <main className="flex-grow">
             {children}
